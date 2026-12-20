@@ -1,0 +1,28 @@
+# LocalStack runtime state (regenerated on every run, can be large)
+localstack-data/
+.localstack/
+volume/
+
+# Nested clone of the app (it has its own .git and .gitignore)
+
+# Secrets / local config
+.env
+*.pem
+*.key
+
+# Terraform (in case you run it from the root)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Build / dependency output
+target/
+node_modules/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.tfplan
