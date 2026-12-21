@@ -1,0 +1,105 @@
+{
+ "UserDetailList": [],
+ "GroupDetailList": [],
+ "RoleDetailList": [
+  {
+   "Path": "/",
+   "RoleName": "lambda_exec_role",
+   "RoleId": "AROAQAAAAAAAN232AW7TG",
+   "Arn": "arn:aws:iam::000000000000:role/lambda_exec_role",
+   "CreateDate": "2026-12-21T20:52:10.156722Z",
+   "AssumeRolePolicyDocument": {
+    "Statement": [
+     {
+      "Action": "sts:AssumeRole",
+      "Effect": "Allow",
+      "Principal": {
+       "Service": "lambda.amazonaws.com"
+      }
+     }
+    ],
+    "Version": "2012-10-17"
+   },
+   "InstanceProfileList": [],
+   "RolePolicyList": [
+    {
+     "PolicyName": "lambda_exec_policy",
+     "PolicyDocument": {
+      "Version": "2012-10-17",
+      "Statement": [
+       {
+        "Action": [
+         "logs:CreateLogGroup",
+         "logs:CreateLogStream",
+         "logs:PutLogEvents"
+        ],
+        "Effect": "Allow",
+        "Resource": "arn:aws:logs:*:*:*"
+       },
+       {
+        "Action": [
+         "s3:GetObject",
+         "s3:PutObject",
+         "sns:Publish"
+        ],
+        "Effect": "Allow",
+        "Resource": [
+         "arn:aws:s3:::shipment-picture-bucket-optimum-moth",
+         "arn:aws:s3:::shipment-picture-bucket-optimum-moth/*",
+         "arn:aws:sns:us-east-1:000000000000:update_shipment_picture_topic"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "AttachedManagedPolicies": [
+    {
+     "PolicyName": "AmazonS3FullAccess",
+     "PolicyArn": "arn:aws:iam::aws:policy/AmazonS3FullAccess"
+    }
+   ],
+   "Tags": [
+    {
+     "Key": "aws-apn-id",
+     "Value": "pc:9yq38ki5jw5mas7jhjthpgveo"
+    }
+   ],
+   "RoleLastUsed": {}
+  }
+ ],
+ "Policies": [
+  {
+   "PolicyName": "AmazonS3FullAccess",
+   "PolicyId": "ANPA671140047233EEC15",
+   "Arn": "arn:aws:iam::aws:policy/AmazonS3FullAccess",
+   "Path": "/",
+   "DefaultVersionId": "v2",
+   "AttachmentCount": 1,
+   "PermissionsBoundaryUsageCount": 0,
+   "IsAttachable": true,
+   "CreateDate": "2015-02-06T18:40:58Z",
+   "UpdateDate": "2021-09-27T20:16:37Z",
+   "PolicyVersionList": [
+    {
+     "Document": {
+      "Version": "2012-10-17",
+      "Statement": [
+       {
+        "Effect": "Allow",
+        "Action": [
+         "s3:*",
+         "s3-object-lambda:*"
+        ],
+        "Resource": "*"
+       }
+      ]
+     },
+     "VersionId": "v2",
+     "IsDefaultVersion": true,
+     "CreateDate": "2021-09-27T20:16:37Z"
+    }
+   ]
+  }
+ ]
+}
