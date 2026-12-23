@@ -1,0 +1,430 @@
+{
+    "groups": {},
+    "users": {},
+    "roles": {
+        "AROAQAAAAAAAN232AW7TG": {
+            "arn": "arn:aws:iam::000000000000:role/lambda_exec_role",
+            "assume_role_policy": {
+                "PolicyDocument": {
+                    "Statement": [
+                        {
+                            "Action": "sts:AssumeRole",
+                            "Effect": "Allow",
+                            "Principal": {
+                                "Service": "lambda.amazonaws.com"
+                            }
+                        }
+                    ],
+                    "Version": "2012-10-17"
+                }
+            },
+            "create_date": "2026-12-21T20:52:10.156722Z",
+            "role_last_used": null,
+            "id": "AROAQAAAAAAAN232AW7TG",
+            "name": "lambda_exec_role",
+            "inline_policies": {
+                "53755def0fd3bb1329315f18366e488a6a8990e59378e5f62e5b861e3535c677": "lambda_exec_policy"
+            },
+            "instance_profiles": [],
+            "instances_count": 0,
+            "path": "/",
+            "customer_managed_policies": {},
+            "aws_managed_policies": {
+                "ANPA671140047233EEC15": "AmazonS3FullAccess"
+            },
+            "is_excluded": false
+        }
+    },
+    "aws_managed_policies": {
+        "ANPA671140047233EEC15": {
+            "PolicyName": "AmazonS3FullAccess",
+            "PolicyId": "ANPA671140047233EEC15",
+            "Arn": "arn:aws:iam::aws:policy/AmazonS3FullAccess",
+            "Path": "/",
+            "DefaultVersionId": "v2",
+            "AttachmentCount": 1,
+            "AttachedTo": {
+                "roles": [
+                    "lambda_exec_role"
+                ],
+                "groups": [],
+                "users": []
+            },
+            "IsAttachable": true,
+            "CreateDate": "2015-02-06T18:40:58Z",
+            "UpdateDate": "2021-09-27T20:16:37Z",
+            "PolicyVersionList": [
+                {
+                    "Document": {
+                        "Version": "2012-10-17",
+                        "Statement": [
+                            {
+                                "Effect": "Allow",
+                                "Action": [
+                                    "s3:*",
+                                    "s3-object-lambda:*"
+                                ],
+                                "Resource": "*"
+                            }
+                        ]
+                    },
+                    "VersionId": "v2",
+                    "IsDefaultVersion": true,
+                    "CreateDate": "2021-09-27T20:16:37Z"
+                }
+            ],
+            "PrivilegeEscalation": {
+                "severity": "high",
+                "description": "<p>These policies allow a combination of IAM actions that allow a principal with these permissions to escalate their privileges - for example, by creating an access key for another IAM user, or modifying their own permissions. This research was pioneered by Spencer Gietzen at Rhino Security Labs.  Remediation guidance can be found <a href=\"https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/\">here</a>.</p>",
+                "findings": [],
+                "links": {}
+            },
+            "DataExfiltration": {
+                "severity": "medium",
+                "description": "<div style=\"text-align:left\"><p>Policies with Data Exfiltration potential allow certain read-only IAM actions without resource constraints, such as <code>s3:GetObject</code>, <code>ssm:GetParameter*</code>, or <code>secretsmanager:GetSecretValue</code>. <br> <ul> <li>Unrestricted <code>s3:GetObject</code> permissions has a long history of customer data leaks.</li> <li><code>ssm:GetParameter*</code> and <code>secretsmanager:GetSecretValue</code> are both used to access secrets.</li> <li><code>rds:CopyDBSnapshot</code> and <code>rds:CreateDBSnapshot</code> can be used to exfiltrate RDS database contents.</li> </ul></p></div>",
+                "findings": [
+                    "s3:GetObject"
+                ]
+            },
+            "ResourceExposure": {
+                "severity": "high",
+                "description": "<p>Resource Exposure actions allow modification of Permissions to <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html\">resource-based policies</a> or otherwise can expose AWS resources to the public via similar actions that can lead to resource exposure - for example, the ability to modify <a href=\"https://docs.aws.amazon.com/ram/latest/userguide/what-is.html\">AWS Resource Access Manager</a>.</p>",
+                "findings": [
+                    "s3-object-lambda:PutObjectAcl",
+                    "s3-object-lambda:PutObjectVersionAcl",
+                    "s3:BypassGovernanceRetention",
+                    "s3:DeleteAccessPointPolicy",
+                    "s3:DeleteAccessPointPolicyForObjectLambda",
+                    "s3:DeleteBucketPolicy",
+                    "s3:ObjectOwnerOverrideToBucketOwner",
+                    "s3:PutAccessPointPolicy",
+                    "s3:PutAccessPointPolicyForObjectLambda",
+                    "s3:PutBucketAcl",
+                    "s3:PutBucketPolicy",
+                    "s3:PutBucketPublicAccessBlock",
+                    "s3:PutMultiRegionAccessPointPolicy",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectVersionAcl"
+                ]
+            },
+            "ServiceWildcard": {
+                "severity": "medium",
+                "description": "<p>\"Service Wildcard\" is the unofficial way of referring to IAM policy statements that grant access to ALL actions under a service - like s3:*. Prioritizing the remediation of policies with this characteristic can help to efficiently reduce the total count of issues in the Cloudsplaining report.</p>",
+                "findings": [
+                    "s3",
+                    "s3-object-lambda"
+                ]
+            },
+            "CredentialsExposure": {
+                "severity": "high",
+                "description": "<p>Credentials Exposure actions return credentials as part of the API response , such as ecr:GetAuthorizationToken, iam:UpdateAccessKey, and others. The full list is maintained here: https://gist.github.com/kmcquade/33860a617e651104d243c324ddf7992a</p>",
+                "findings": []
+            },
+            "InfrastructureModification": {
+                "severity": "low",
+                "description": "",
+                "findings": [
+                    "s3-object-lambda:AbortMultipartUpload",
+                    "s3-object-lambda:DeleteObject",
+                    "s3-object-lambda:DeleteObjectTagging",
+                    "s3-object-lambda:DeleteObjectVersion",
+                    "s3-object-lambda:DeleteObjectVersionTagging",
+                    "s3-object-lambda:PutObject",
+                    "s3-object-lambda:PutObjectAcl",
+                    "s3-object-lambda:PutObjectLegalHold",
+                    "s3-object-lambda:PutObjectRetention",
+                    "s3-object-lambda:PutObjectTagging",
+                    "s3-object-lambda:PutObjectVersionAcl",
+                    "s3-object-lambda:PutObjectVersionTagging",
+                    "s3-object-lambda:RestoreObject",
+                    "s3-object-lambda:WriteGetObjectResponse",
+                    "s3:AbortMultipartUpload",
+                    "s3:AssociateAccessGrantsIdentityCenter",
+                    "s3:BypassGovernanceRetention",
+                    "s3:CreateAccessGrant",
+                    "s3:CreateAccessGrantsInstance",
+                    "s3:CreateAccessGrantsLocation",
+                    "s3:CreateAccessPoint",
+                    "s3:CreateAccessPointForObjectLambda",
+                    "s3:CreateBucket",
+                    "s3:CreateMultiRegionAccessPoint",
+                    "s3:DeleteAccessGrant",
+                    "s3:DeleteAccessGrantsInstance",
+                    "s3:DeleteAccessGrantsInstanceResourcePolicy",
+                    "s3:DeleteAccessGrantsLocation",
+                    "s3:DeleteAccessPoint",
+                    "s3:DeleteAccessPointForObjectLambda",
+                    "s3:DeleteAccessPointPolicy",
+                    "s3:DeleteAccessPointPolicyForObjectLambda",
+                    "s3:DeleteBucket",
+                    "s3:DeleteBucketPolicy",
+                    "s3:DeleteBucketWebsite",
+                    "s3:DeleteJobTagging",
+                    "s3:DeleteMultiRegionAccessPoint",
+                    "s3:DeleteObject",
+                    "s3:DeleteObjectTagging",
+                    "s3:DeleteObjectVersion",
+                    "s3:DeleteObjectVersionTagging",
+                    "s3:DeleteStorageLensConfiguration",
+                    "s3:DeleteStorageLensConfigurationTagging",
+                    "s3:DeleteStorageLensGroup",
+                    "s3:DissociateAccessGrantsIdentityCenter",
+                    "s3:GetObject",
+                    "s3:InitiateReplication",
+                    "s3:ObjectOwnerOverrideToBucketOwner",
+                    "s3:PauseReplication",
+                    "s3:PutAccelerateConfiguration",
+                    "s3:PutAccessGrantsInstanceResourcePolicy",
+                    "s3:PutAccessPointConfigurationForObjectLambda",
+                    "s3:PutAccessPointPolicy",
+                    "s3:PutAccessPointPolicyForObjectLambda",
+                    "s3:PutAnalyticsConfiguration",
+                    "s3:PutBucketAcl",
+                    "s3:PutBucketCORS",
+                    "s3:PutBucketLogging",
+                    "s3:PutBucketNotification",
+                    "s3:PutBucketObjectLockConfiguration",
+                    "s3:PutBucketOwnershipControls",
+                    "s3:PutBucketPolicy",
+                    "s3:PutBucketPublicAccessBlock",
+                    "s3:PutBucketRequestPayment",
+                    "s3:PutBucketTagging",
+                    "s3:PutBucketVersioning",
+                    "s3:PutBucketWebsite",
+                    "s3:PutEncryptionConfiguration",
+                    "s3:PutIntelligentTieringConfiguration",
+                    "s3:PutInventoryConfiguration",
+                    "s3:PutJobTagging",
+                    "s3:PutLifecycleConfiguration",
+                    "s3:PutMetricsConfiguration",
+                    "s3:PutMultiRegionAccessPointPolicy",
+                    "s3:PutObject",
+                    "s3:PutObjectAcl",
+                    "s3:PutObjectLegalHold",
+                    "s3:PutObjectRetention",
+                    "s3:PutObjectTagging",
+                    "s3:PutObjectVersionAcl",
+                    "s3:PutObjectVersionTagging",
+                    "s3:PutReplicationConfiguration",
+                    "s3:PutStorageLensConfigurationTagging",
+                    "s3:ReplicateDelete",
+                    "s3:ReplicateObject",
+                    "s3:ReplicateTags",
+                    "s3:RestoreObject",
+                    "s3:SubmitMultiRegionAccessPointRoutes",
+                    "s3:TagResource",
+                    "s3:UntagResource",
+                    "s3:UpdateAccessGrantsLocation",
+                    "s3:UpdateJobPriority",
+                    "s3:UpdateJobStatus",
+                    "s3:UpdateStorageLensGroup"
+                ]
+            },
+            "is_excluded": false
+        }
+    },
+    "customer_managed_policies": {},
+    "inline_policies": {
+        "53755def0fd3bb1329315f18366e488a6a8990e59378e5f62e5b861e3535c677": {
+            "PolicyName": "lambda_exec_policy",
+            "PolicyId": "53755def0fd3bb1329315f18366e488a6a8990e59378e5f62e5b861e3535c677",
+            "PolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Action": [
+                            "logs:CreateLogGroup",
+                            "logs:CreateLogStream",
+                            "logs:PutLogEvents"
+                        ],
+                        "Effect": "Allow",
+                        "Resource": "arn:aws:logs:*:*:*"
+                    },
+                    {
+                        "Action": [
+                            "s3:GetObject",
+                            "s3:PutObject",
+                            "sns:Publish"
+                        ],
+                        "Effect": "Allow",
+                        "Resource": [
+                            "arn:aws:s3:::shipment-picture-bucket-optimum-moth",
+                            "arn:aws:s3:::shipment-picture-bucket-optimum-moth/*",
+                            "arn:aws:sns:us-east-1:000000000000:update_shipment_picture_topic"
+                        ]
+                    }
+                ]
+            },
+            "AttachedTo": {
+                "roles": [
+                    "lambda_exec_role"
+                ],
+                "groups": [],
+                "users": []
+            },
+            "PrivilegeEscalation": {
+                "severity": "high",
+                "description": "<p>These policies allow a combination of IAM actions that allow a principal with these permissions to escalate their privileges - for example, by creating an access key for another IAM user, or modifying their own permissions. This research was pioneered by Spencer Gietzen at Rhino Security Labs.  Remediation guidance can be found <a href=\"https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/\">here</a>.</p>",
+                "findings": [],
+                "links": {}
+            },
+            "DataExfiltration": {
+                "severity": "medium",
+                "description": "<div style=\"text-align:left\"><p>Policies with Data Exfiltration potential allow certain read-only IAM actions without resource constraints, such as <code>s3:GetObject</code>, <code>ssm:GetParameter*</code>, or <code>secretsmanager:GetSecretValue</code>. <br> <ul> <li>Unrestricted <code>s3:GetObject</code> permissions has a long history of customer data leaks.</li> <li><code>ssm:GetParameter*</code> and <code>secretsmanager:GetSecretValue</code> are both used to access secrets.</li> <li><code>rds:CopyDBSnapshot</code> and <code>rds:CreateDBSnapshot</code> can be used to exfiltrate RDS database contents.</li> </ul></p></div>",
+                "findings": []
+            },
+            "ResourceExposure": {
+                "severity": "high",
+                "description": "<p>Resource Exposure actions allow modification of Permissions to <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html\">resource-based policies</a> or otherwise can expose AWS resources to the public via similar actions that can lead to resource exposure - for example, the ability to modify <a href=\"https://docs.aws.amazon.com/ram/latest/userguide/what-is.html\">AWS Resource Access Manager</a>.</p>",
+                "findings": []
+            },
+            "ServiceWildcard": {
+                "severity": "medium",
+                "description": "<p>\"Service Wildcard\" is the unofficial way of referring to IAM policy statements that grant access to ALL actions under a service - like s3:*. Prioritizing the remediation of policies with this characteristic can help to efficiently reduce the total count of issues in the Cloudsplaining report.</p>",
+                "findings": []
+            },
+            "CredentialsExposure": {
+                "severity": "high",
+                "description": "<p>Credentials Exposure actions return credentials as part of the API response , such as ecr:GetAuthorizationToken, iam:UpdateAccessKey, and others. The full list is maintained here: https://gist.github.com/kmcquade/33860a617e651104d243c324ddf7992a</p>",
+                "findings": []
+            },
+            "InfrastructureModification": {
+                "severity": "low",
+                "description": "",
+                "findings": []
+            },
+            "is_excluded": false
+        }
+    },
+    "exclusions": {
+        "policies": [
+            "AWSServiceRoleFor*",
+            "*ServiceRolePolicy",
+            "*ServiceLinkedRolePolicy",
+            "AdministratorAccess",
+            "service-role*",
+            "aws-service-role*",
+            "/service-role*",
+            "/aws-service-role*",
+            "MyRole"
+        ],
+        "roles": [
+            "service-role*",
+            "aws-service-role*"
+        ],
+        "users": [
+            ""
+        ],
+        "groups": [
+            ""
+        ],
+        "include-actions": [
+            "s3:GetObject",
+            "ssm:GetParameter",
+            "ssm:GetParameters",
+            "ssm:GetParametersByPath",
+            "secretsmanager:GetSecretValue",
+            "rds:CopyDBSnapshot",
+            "rds:CreateDBSnapshot"
+        ],
+        "exclude-actions": [
+            ""
+        ]
+    },
+    "links": {
+        "s3:PutBucketNotification": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketNotification.html",
+        "s3:ReplicateDelete": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html",
+        "s3-object-lambda:DeleteObjectVersion": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html",
+        "s3:DissociateAccessGrantsIdentityCenter": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DissociateAccessGrantsIdentityCenter.html",
+        "s3:PutObjectLegalHold": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html",
+        "s3:UpdateAccessGrantsLocation": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateAccessGrantsLocation.html",
+        "s3-object-lambda:DeleteObjectTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html",
+        "s3:DeleteBucketWebsite": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketWebsite.html",
+        "s3:DeleteAccessGrantsInstance": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrantsInstance.html",
+        "s3:DeleteAccessGrantsLocation": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrantsLocation.html",
+        "s3:DeleteStorageLensConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteStorageLensConfiguration.html",
+        "s3:PutObjectVersionAcl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html",
+        "s3:DeleteAccessGrant": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrant.html",
+        "s3:DeleteAccessGrantsInstanceResourcePolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessGrantsInstanceResourcePolicy.html",
+        "s3:DeleteAccessPoint": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPoint.html",
+        "s3:AbortMultipartUpload": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html",
+        "s3:CreateBucket": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html",
+        "s3:PutAccessGrantsInstanceResourcePolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessGrantsInstanceResourcePolicy.html",
+        "s3:GetObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html",
+        "s3-object-lambda:DeleteObjectVersionTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html",
+        "s3:PutIntelligentTieringConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketIntelligentTieringConfiguration.html",
+        "s3:AssociateAccessGrantsIdentityCenter": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_AssociateAccessGrantsIdentityCenter.html",
+        "s3:PutObjectTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html",
+        "s3-object-lambda:RestoreObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html",
+        "s3:DeleteObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html",
+        "s3:PutBucketOwnershipControls": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketOwnershipControls.html",
+        "s3:PutBucketWebsite": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketWebsite.html",
+        "s3:CreateAccessGrant": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrant.html",
+        "s3:InitiateReplication": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html",
+        "s3:PutBucketLogging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html",
+        "s3:UpdateJobPriority": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobPriority.html",
+        "s3-object-lambda:DeleteObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html",
+        "s3:RestoreObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html",
+        "s3-object-lambda:PutObjectRetention": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectRetention.html",
+        "s3:UpdateStorageLensGroup": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateStorageLensGroup.html",
+        "s3:CreateMultiRegionAccessPoint": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateMultiRegionAccessPoint.html",
+        "s3:PutObjectVersionTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html",
+        "s3:ObjectOwnerOverrideToBucketOwner": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-change-owner.html#repl-ownership-add-role-permission",
+        "s3:PutMetricsConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketMetricsConfiguration.html",
+        "s3:DeleteBucketPolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html",
+        "s3-object-lambda:AbortMultipartUpload": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html",
+        "s3:DeleteAccessPointPolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicy.html",
+        "s3:ReplicateObject": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html",
+        "s3:PutEncryptionConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketEncryption.html",
+        "s3:PutAccessPointConfigurationForObjectLambda": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointConfigurationForObjectLambda.html",
+        "s3:PutAccessPointPolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html",
+        "s3:DeleteJobTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteJobTagging.html",
+        "s3:PutBucketPublicAccessBlock": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html",
+        "s3:UpdateJobStatus": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UpdateJobStatus.html",
+        "s3:UntagResource": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html",
+        "s3:PutAccelerateConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAccelerateConfiguration.html",
+        "s3:PutBucketObjectLockConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLockConfiguration.html",
+        "s3:DeleteObjectTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html",
+        "s3-object-lambda:PutObjectAcl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html",
+        "s3:CreateAccessPointForObjectLambda": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPointForObjectLambda.html",
+        "s3:PutJobTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutJobTagging.html",
+        "s3:CreateAccessGrantsLocation": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html",
+        "s3-object-lambda:PutObjectVersionAcl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html",
+        "s3:DeleteStorageLensConfigurationTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteStorageLensConfigurationTagging.html",
+        "s3:DeleteObjectVersion": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html",
+        "s3:PutBucketVersioning": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html",
+        "s3-object-lambda:PutObjectTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html",
+        "s3:BypassGovernanceRetention": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html#object-lock-managing-bypass",
+        "s3:DeleteAccessPointPolicyForObjectLambda": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointPolicyForObjectLambda.html",
+        "s3:PauseReplication": "https://docs.aws.amazon.com/fis/latest/userguide/fis-actions-reference.html#bucket-pause-replication",
+        "s3:DeleteBucket": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html",
+        "s3:DeleteObjectVersionTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjectTagging.html",
+        "s3:PutBucketPolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html",
+        "s3:PutLifecycleConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html",
+        "s3:PutBucketRequestPayment": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketRequestPayment.html",
+        "s3:DeleteMultiRegionAccessPoint": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteMultiRegionAccessPoint.html",
+        "s3:PutBucketTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html",
+        "s3:PutMultiRegionAccessPointPolicy": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutMultiRegionAccessPointPolicy.html",
+        "s3:PutAccessPointPolicyForObjectLambda": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicyForObjectLambda.html",
+        "s3:DeleteStorageLensGroup": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteStorageLensGroup.html",
+        "s3:SubmitMultiRegionAccessPointRoutes": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_SubmitMultiRegionAccessPointRoutes.html",
+        "s3:CreateAccessGrantsInstance": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html",
+        "s3:PutObjectRetention": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectRetention.html",
+        "s3:PutBucketAcl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAcl.html",
+        "s3:DeleteAccessPointForObjectLambda": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_DeleteAccessPointForObjectLambda.html",
+        "s3-object-lambda:PutObjectVersionTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectTagging.html",
+        "s3-object-lambda:PutObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html",
+        "s3:PutAnalyticsConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketAnalyticsConfiguration.html",
+        "s3-object-lambda:PutObjectLegalHold": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectLegalHold.html",
+        "s3:PutStorageLensConfigurationTagging": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutStorageLensConfigurationTagging.html",
+        "s3:ReplicateTags": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html",
+        "s3:PutObject": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html",
+        "s3:PutObjectAcl": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObjectAcl.html",
+        "s3:TagResource": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html",
+        "s3:PutReplicationConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html",
+        "s3:CreateAccessPoint": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessPoint.html",
+        "s3:PutBucketCORS": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketCors.html",
+        "s3:PutInventoryConfiguration": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketInventoryConfiguration.html",
+        "s3-object-lambda:WriteGetObjectResponse": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_WriteGetObjectResponse.html"
+    }
+}
