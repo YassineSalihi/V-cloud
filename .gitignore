@@ -26,3 +26,7 @@ node_modules/
 .vscode/
 *.swp
 *.tfplan
+
+# Ollama audit runtime files
+audit/ai/ollama/runs/
+audit/ai/ollama/__pycache__/
